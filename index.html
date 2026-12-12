@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Senem Girişen · Yapay zeka reklam üretimi</title>
+<meta property="og:title" content="Senem Girişen · Yapay zeka reklam üretimi">
+<meta property="og:description" content="Markalar için yapay zeka ile reklam videoları, ürün ve kampanya görselleri.">
+<meta property="og:type" content="website">
+<meta name="description" content="Senem Girişen: yapay zeka ile markalar için reklam videoları, ürün ve kampanya görselleri, mimari ilerleme görselleri.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232742ff'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23d7ff3a'%3ESG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff6ec;--bg2:#ffffff;--ink:#15131a;--mut:#5d5766;--acc:#2742ff;--on:#ffffff;--line:#eadfcf;--blue:#2742ff;--lime:#d7ff3a;--pink:#ff3d8b}
+.blue,nav,.cta{--bg:#2742ff;--bg2:#1c33e6;--ink:#ffffff;--mut:#dbe0ff;--acc:#d7ff3a;--on:#15131a;--line:rgba(255,255,255,.28);background:var(--bg);color:var(--ink)}
+.lime{--bg:#d7ff3a;--bg2:#e9ff8f;--ink:#15131a;--mut:#3d4512;--acc:#2742ff;--on:#fff;--line:#15131a;background:var(--bg);color:var(--ink)}
+.cta{--bg:#ff3d8b;--mut:#ffe3ee}
+.dark,dialog{--bg:#15131a;--bg2:#211e27;--ink:#ffffff;--mut:#c9c4d0;--line:rgba(255,255,255,.18);--acc:#d7ff3a;--on:#15131a}
+.dark{background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,64px)}
+h2{font-size:clamp(30px,4vw,46px)}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{color:var(--mut);font-size:18px;max-width:38em;margin:14px 0 0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+nav{position:sticky;top:0;z-index:5;background:rgba(39,66,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:6px}
+nav .logo{font:800 20px Archivo;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+nav .logo i{width:34px;height:34px;border-radius:9px;background:var(--lime);color:#15131a;display:grid;place-items:center;font:800 14px Archivo;font-style:normal}
+nav .menu{display:flex;align-items:center;gap:4px}
+nav .menu a{text-decoration:none;color:var(--mut);font-size:15px;font-weight:500;padding:10px 12px;border-radius:999px}
+nav .menu a:hover{color:var(--ink)}
+nav .menu a[aria-current=page]{color:var(--ink);background:rgba(255,255,255,.16)}
+nav .menu a.btn,nav .menu a.btn[aria-current]{color:var(--on);background:var(--acc);margin-left:8px;padding:0 22px}
+#burger{display:none;width:46px;height:46px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+@media(max-width:900px){#burger{display:grid;place-items:center}nav .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);padding:12px max(5vw,16px) 20px;border-bottom:1px solid var(--line)}nav.open .menu{display:flex}nav .menu a{font-size:18px;padding:12px}nav .menu a.btn{margin:8px 0 0;justify-content:center}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--acc);color:var(--on);font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.tag{display:inline-block;background:var(--acc);color:var(--on);padding:4px 14px;border-radius:999px;font-weight:700;margin-bottom:18px;font-size:15px}
+.more-link{font-weight:700;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px;white-space:nowrap}
+
+.hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:var(--mut);font-size:18px;max-width:34em}
+.reel{position:relative;aspect-ratio:9/16;width:min(100%,400px);max-height:80vh;margin-inline:auto;border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:0 30px 80px -30px rgba(0,0,0,.55);border:3px solid var(--lime);transform:rotate(2deg)}
+.reel video{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:auto auto 18px 18px;display:flex;align-items:center;gap:10px;font-weight:600;background:rgba(21,19,26,.78);color:#fff;padding:6px 16px 6px 6px;border-radius:999px}
+.play span{width:42px;height:42px;border-radius:50%;background:var(--lime);color:#15131a;display:grid;place-items:center}
+.stats{display:flex;gap:clamp(20px,4vw,48px);margin-top:36px;flex-wrap:wrap}
+.stats div{font-size:14px;color:var(--mut)}
+.stats strong{display:block;font:800 32px Archivo;color:var(--ink)}
+
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sect{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.sect a{position:relative;display:block;aspect-ratio:3/4;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff}
+.sect img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.sect a:hover img{transform:scale(1.05)}
+.sect span{position:absolute;inset:auto 0 0 0;padding:60px 18px 18px;background:linear-gradient(transparent,rgba(10,10,20,.85))}
+.sect b{display:block;font:800 24px Archivo}
+.sect small{font-size:14px;opacity:.9}
+@media(max-width:860px){.sect{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.page-h{padding-block:clamp(40px,5vw,72px) clamp(32px,4vw,56px)}
+.page-h h1{font-size:clamp(36px,5.5vw,60px)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--mut);font:500 15px Inter;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card h3{font-size:16px}}
+.card{background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer;font:inherit}
+.card .m{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--bg2);box-shadow:0 14px 30px -18px rgba(39,66,255,.55)}
+.card .m>video,.card .m>img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .m>video,.card:hover .m>img{transform:scale(1.04)}
+.card .k{position:absolute;top:10px;left:10px;background:var(--pink);color:#fff;font-weight:600;padding:4px 10px;border-radius:999px;font-size:13px}
+.card h3{font-size:19px;margin:12px 0 2px}
+.card p{margin:0;color:var(--mut);font-size:14px}
+.more{display:flex;justify-content:center;margin-top:32px}.more[hidden]{display:none}
+.note{color:var(--mut);font-size:14px;margin-top:22px}
+
+.ba-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ba{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;--x:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .top{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba::after{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:3px;background:var(--lime);transform:translateX(-50%)}
+.ba em{position:absolute;top:12px;font-style:normal;font-weight:700;font-size:14px;background:var(--lime);color:#15131a;padding:3px 12px;border-radius:999px;z-index:1}
+.ba em.l{left:12px}.ba em.r{right:12px}
+.range{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:15px;color:var(--mut)}
+.range input{flex:1;accent-color:var(--lime);height:44px}
+@media(max-width:860px){.ba-wrap{grid-template-columns:minmax(0,1fr)}}
+
+.proj{margin-top:44px}
+.proj .ph2{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.proj h3{font-size:clamp(22px,2.6vw,30px)}
+.proj .ph2 p{margin:4px 0 0;color:var(--mut)}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.strip figure{margin:0;flex:none;scroll-snap-align:start}
+.strip button{display:block;padding:0;border:0;background:none;cursor:pointer;border-radius:12px;overflow:hidden;height:clamp(190px,30vw,330px);aspect-ratio:16/9}
+.strip figure.v button{aspect-ratio:9/16}
+.strip img,.strip video{width:100%;height:100%;object-fit:cover;display:block}
+.strip figcaption{margin-top:10px;font-size:15px;color:var(--mut)}
+.strip figcaption b{color:var(--ink);font-weight:600}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:32px;background:var(--line);border-radius:14px;overflow:hidden}
+.steps div{background:var(--bg2);padding:24px}
+.steps b{display:block;font:800 20px Archivo;margin-bottom:8px}
+.steps b::before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--acc);margin-bottom:14px}
+.steps p{margin:0;color:var(--mut);font-size:15px}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.svc>div{border-top:2px solid var(--ink);padding-top:16px}
+.svc h3{font-size:22px;margin-bottom:8px}
+.svc p{color:var(--mut);margin:0}
+.svc2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.svc2 article{background:var(--bg2);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.svc2 .im{aspect-ratio:4/3;overflow:hidden}
+.svc2 img{width:100%;height:100%;object-fit:cover}
+.svc2 .tx{padding:20px 22px 24px}
+.svc2 h3{font-size:23px;margin-bottom:8px}
+.svc2 p{margin:0;color:var(--mut)}
+.svc2 ul{margin:12px 0 0;padding-left:18px;color:var(--ink);font-size:15px}
+.fmt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px;align-items:end}
+.fmt div{text-align:center;font-size:15px;color:var(--mut)}
+.fmt i{display:block;margin:0 auto 12px;background:var(--acc);border-radius:8px}
+.fmt b{display:block;color:var(--ink);font:800 22px Archivo}
+.faq{margin-top:28px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font:800 20px Archivo;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:30px;color:var(--acc)}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:0 0 20px;color:var(--mut);max-width:46em}
+@media(max-width:860px){.steps,.fmt{grid-template-columns:repeat(2,minmax(0,1fr))}.svc,.svc2{grid-template-columns:minmax(0,1fr)}}
+
+.about .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:center}
+.ph{aspect-ratio:4/5;border-radius:18px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.about p{color:var(--mut);font-size:17px;max-width:38em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.why div{background:var(--bg2);border-radius:16px;padding:26px}
+.why b{display:block;font:800 26px Archivo;margin-bottom:8px}
+.why p{margin:0;color:var(--mut)}
+@media(max-width:860px){.about .wrap,.why{grid-template-columns:minmax(0,1fr)}.ph{max-width:360px}}
+
+.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:start}
+.ccards{display:grid;gap:14px}
+.ccards a{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px 22px;text-decoration:none}
+.ccards a small{color:var(--mut);font-size:14px}
+.ccards a b{font:800 22px Archivo;margin-top:2px;overflow-wrap:anywhere}
+.ccards a:hover{border-color:var(--acc)}
+form{background:var(--bg2);border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;gap:16px;border:1px solid var(--line)}
+form h2{font-size:clamp(26px,3vw,34px)}
+form p{margin:0;color:var(--mut)}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Inter;padding:12px 14px;border-radius:12px;border:1px solid #d6cbbb;background:#fff;color:#15131a;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+form .row{margin-top:4px}
+#fmsg{font-size:14px;color:var(--mut)}
+@media(max-width:860px){.contact .wrap,.f2{grid-template-columns:minmax(0,1fr)}}
+
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.cta h2{font-size:clamp(34px,5vw,58px)}
+.cta p{color:var(--mut);font-size:18px;margin:12px 0 0}
+.cta .btn{background:var(--lime);color:#15131a}
+.cta .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+@media(max-width:860px){.hero .wrap,.cta .wrap{grid-template-columns:minmax(0,1fr)}}
+
+footer{padding:clamp(40px,5vw,64px) max(5vw,16px) 28px}
+footer .cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+footer h3{font-size:24px;margin-bottom:8px}
+footer p,footer li{color:var(--mut);font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none}footer a:hover{color:var(--acc)}
+footer .small{border-top:1px solid var(--line);margin-top:32px;padding-top:18px;font-size:13px}
+@media(max-width:700px){footer .cols{grid-template-columns:minmax(0,1fr)}}
+
+[data-v][hidden],.cta[hidden]{display:none}
+dialog.wide{max-width:min(1100px,94vw)}
+dialog{border:0;padding:0;background:transparent;max-width:min(480px,92vw);width:100%;color:var(--ink)}
+dialog::backdrop{background:rgba(8,12,50,.97)}
+dialog .box{position:relative}
+dialog .media{border-radius:12px;overflow:hidden;background:#000}
+dialog .media>*{width:100%;max-height:78vh;object-fit:contain;margin-inline:auto}
+dialog .cap{margin-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+dialog .cap span{color:var(--mut)}
+dialog .nav2{display:flex;gap:8px}dialog .nav2[hidden]{display:none}
+dialog .nav2 button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter;cursor:pointer}
+dialog .x{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.card .m>img,.card .m>video,.sect img{transition:none}.reel{transform:none}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#"><i>SG</i>Senem Girişen</a>
+  <button id="burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="menu">☰</button>
+  <div class="menu" id="menu">
+    <a href="#" data-l="">Ana sayfa</a><a href="#isler" data-l="isler">İşler</a><a href="#mimari" data-l="mimari">Mimari</a><a href="#hizmetler" data-l="hizmetler">Hizmetler</a><a href="#hakkimda" data-l="hakkimda">Hakkımda</a><a class="btn" href="#iletisim" data-l="iletisim">İletişim</a>
+  </div>
+</div></nav>
+
+<main>
+<!-- ANA SAYFA -->
+<div data-v="">
+  <header class="band hero blue"><div class="wrap">
+    <div>
+      <span class="tag">Yapay zeka ile reklam üretimi</span>
+      <h1>Markalar için yapay zeka ile reklam filmleri ve görseller</h1>
+      <p>Çekim ekibi ve stüdyo olmadan; kozmetikten modaya, ev dekorundan mimari projelere kadar reklam videoları, UGC tarzı içerikler ve kampanya görselleri üretiyorum. Reels, TikTok ve e-ticaret için, markanızın diline uygun işler.</p>
+      <div class="row"><a class="btn" href="#isler">İşleri incele</a><a class="btn ghost" href="https://wa.me/905306522869">WhatsApp'tan yaz</a></div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div><div class="reel" id="reel" role="button" tabindex="0" aria-label="Showreel'i sesli oynat"></div></div>
+  </div></header>
+
+  <section class="band"><div class="wrap">
+    <div class="head"><div><h2>Hangi sektörler için üretiyorum</h2><p class="lead">Her sektörün kendi ışığı, sahnesi ve ritmi var. Bir sektöre tıklayın, o işleri görün.</p></div></div>
+    <div class="sect" id="sect"></div>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <div class="head"><h2>Öne çıkan reklam videoları</h2><a class="more-link" href="#isler" data-f="Videolar">Tüm videolar →</a></div>
+    <div class="grid" id="feat"></div>
+  </div></section>
+
+  <section class="band blue"><div class="wrap ba-wrap">
+    <div>
+      <span class="tag">Mimari</span>
+      <h2>Temelden teslime, aynı açıdan</h2>
+      <p class="lead">Gayrimenkul projeleri için hafriyattan açılış gecesine kadar her aşamayı tutarlı bir dünyada üretiyorum. Çubuğu kaydırın, aynı binanın ilk ve son halini görün.</p>
+      <div class="row"><a class="btn" href="#mimari">Mimari projeler</a></div>
+    </div>
+    <div>
+      <div class="ba" id="ba"><img src="media/sahil-5.jpg" alt="Sahil rezidansı, teslim aşaması"><img class="top" src="media/sahil-1.jpg" alt="Sahil rezidansı, hafriyat ve temel aşaması"><em class="l">Temel</em><em class="r">Teslim</em></div>
+      <label class="range">Temel<input type="range" id="bar" min="0" max="100" value="50" aria-label="Önce ve sonra karşılaştırması">Teslim</label>
+    </div>
+  </div></section>
+
+  <section class="band lime"><div class="wrap">
+    <div class="head"><h2>Neler yapıyorum</h2><a class="more-link" href="#hizmetler">Tüm hizmetler →</a></div>
+    <div class="svc">
+      <div><h3>Reklam videoları</h3><p>Ürün tanıtımları, lansman filmleri, Reels ve TikTok için kısa reklamlar.</p></div>
+      <div><h3>Ürün ve kampanya görselleri</h3><p>Stüdyo, havada ürün ve yaşam tarzı çekimleri; afiş ve e-ticaret görselleri.</p></div>
+      <div><h3>Mimari ilerleme görselleri</h3><p>Bir projenin her aşaması aynı açıdan, lansman ve satış tanıtımları için.</p></div>
+    </div>
+    <div class="steps">
+      <div><b>Brief</b><p>Ürün, hedef kitle, platform ve mesajı birlikte netleştiriyoruz.</p></div>
+      <div><b>Konsept</b><p>Moodboard, senaryo ve ilk kareleri onayınıza sunuyorum.</p></div>
+      <div><b>Üretim</b><p>Görseller ve video sahneleri yapay zeka ile üretiliyor ve rötuşlanıyor.</p></div>
+      <div><b>Kurgu ve teslim</b><p>Müzik, ses, metin ve platform formatlarıyla teslim ediyorum.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- İŞLER -->
+<div data-v="isler" hidden>
+  <header class="band page-h blue"><div class="wrap"><h1>İşler</h1><p class="lead">Reklam videoları, ürün görselleri, kampanya serileri ve detay çekimleri. Bir işe tıklayın, büyük ekranda açılsın.</p></div></header>
+  <section class="band"><div class="wrap">
+    <div class="head"><div class="filters" id="filters"></div></div>
+    <div class="grid" id="grid"></div>
+    <div class="more"><button class="btn ghost" id="more" type="button">Daha fazla göster</button></div>
+    <p class="note">"Konsept" etiketli işler, adı geçen markaların siparişi olmayan kişisel çalışmalardır.</p>
+  </div></section>
+</div>
+
+<!-- MİMARİ -->
+<div data-v="mimari" hidden>
+  <header class="band page-h blue"><div class="wrap"><h1>Mimari projeler</h1><p class="lead">Bir binanın hafriyattan açılış gecesine kadar her aşamasını aynı açıdan, tutarlı bir dünyada üretiyorum. Gayrimenkul tanıtımları ve proje lansmanları için ilerleme görselleri ve filmler.</p></div></header>
+  <section class="band" style="padding-top:8px"><div class="wrap"><div id="projs"></div></div></section>
+</div>
+
+<!-- HİZMETLER -->
+<div data-v="hizmetler" hidden>
+  <header class="band page-h blue"><div class="wrap"><h1>Hizmetler</h1><p class="lead">Tek bir ürün görselinden bütün bir kampanya serisine kadar, ihtiyacınız olan içeriği yapay zeka ile üretiyorum.</p></div></header>
+  <section class="band"><div class="wrap"><div class="svc2" id="svc2"></div></div></section>
+  <section class="band lime"><div class="wrap">
+    <h2>Her platform için doğru format</h2>
+    <p class="lead">Aynı işi kullanacağınız her mecraya uygun oranlarda hazırlıyorum.</p>
+    <div class="fmt">
+      <div><i style="width:54px;height:96px"></i><b>9:16</b>Reels, TikTok, Shorts, hikâye</div>
+      <div><i style="width:77px;height:96px"></i><b>4:5</b>Instagram gönderisi</div>
+      <div><i style="width:96px;height:96px"></i><b>1:1</b>E-ticaret ve katalog</div>
+      <div><i style="width:150px;height:84px"></i><b>16:9</b>YouTube, web sitesi, sunum</div>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2>Nasıl çalışıyorum</h2>
+    <div class="steps">
+      <div><b>Brief</b><p>Ürün, hedef kitle, platform ve mesajı birlikte netleştiriyoruz.</p></div>
+      <div><b>Konsept</b><p>Moodboard, senaryo ve ilk kareleri onayınıza sunuyorum.</p></div>
+      <div><b>Üretim</b><p>Görseller ve video sahneleri yapay zeka ile üretiliyor ve rötuşlanıyor.</p></div>
+      <div><b>Kurgu ve teslim</b><p>Müzik, ses, metin ve platform formatlarıyla teslim ediyorum.</p></div>
+    </div>
+    <h2 style="margin-top:clamp(48px,6vw,80px)">Sık sorulanlar</h2>
+    <div class="faq" id="faq"></div>
+  </div></section>
+</div>
+
+<!-- HAKKIMDA -->
+<div data-v="hakkimda" hidden>
+  <section class="band about"><div class="wrap">
+    <div class="ph"><img src="media/serum-2.jpg" alt="Organik serum ürün görseli"></div>
+    <div>
+      <span class="tag">Hakkımda</span>
+      <h1>Merhaba, ben Senem Girişen</h1>
+      <p>Yapay zeka ile markalar için reklam videoları, ürün ve kampanya görselleri üretiyorum. Çekim ekibi, stüdyo ve mekân masrafı olmadan; ürününüzü istediğiniz sahnede, istediğiniz ışıkta ve modelle gösteriyorum.</p>
+      <p>Kozmetik, moda, takı, ev dekoru ve mimari projelerde; sosyal medya için dikey formatta, markanızın renk ve diline uygun içerikler hazırlıyorum.</p>
+      <div class="chips"><span>Reklam videosu</span><span>UGC tarzı video</span><span>Ürün görseli</span><span>Kampanya serisi</span><span>Mimari ilerleme görselleri</span><span>Reels, TikTok, Shorts</span></div>
+      <div class="row"><a class="btn" href="#iletisim">Birlikte çalışalım</a><a class="btn ghost" href="https://www.instagram.com/birazbizdenanimasyon/">Instagram</a></div>
+    </div>
+  </div></section>
+  <section class="band lime"><div class="wrap">
+    <h2>Neden yapay zeka ile reklam</h2>
+    <div class="why">
+      <div><b>Hızlı</b><p>Çekim planlaması, mekân ve ekip beklemeden üretim.</p></div>
+      <div><b>Esnek</b><p>Aynı ürünü farklı sahne, mevsim ve modelle çoğaltma.</p></div>
+      <div><b>Tutarlı</b><p>Bir kampanya boyunca aynı ışık, renk ve dünya.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- İLETİŞİM -->
+<div data-v="iletisim" hidden>
+  <header class="band page-h blue"><div class="wrap"><h1>İletişim</h1><p class="lead">Ürününüzü ve hedefinizi paylaşın, size özel bir konsept ve ilk kareleri hazırlayayım.</p></div></header>
+  <section class="band contact"><div class="wrap">
+    <div class="ccards">
+      <a href="https://wa.me/905306522869"><small>WhatsApp</small><b>0530 652 28 69</b></a>
+      <a href="tel:+905306522869"><small>Telefon</small><b>0530 652 28 69</b></a>
+      <a href="https://www.instagram.com/birazbizdenanimasyon/"><small>Instagram</small><b>@birazbizdenanimasyon</b></a>
+      <button class="btn ghost" id="copy" type="button">Numarayı kopyala</button>
+    </div>
+    <form id="form" novalidate>
+      <h2>Proje talebi</h2>
+      <p>Formu doldurun, mesajınız WhatsApp'ta hazır açılsın. Göndermek için WhatsApp'ta gönder tuşuna basmanız yeterli.</p>
+      <div class="f2">
+        <label>Adınız<input id="fn" autocomplete="name"></label>
+        <label>Marka<input id="fb" autocomplete="organization"></label>
+      </div>
+      <label>İhtiyacınız<select id="fs"><option>Reklam videosu</option><option>UGC tarzı video</option><option>Ürün görselleri</option><option>Kampanya serisi</option><option>Mimari ilerleme görselleri</option><option>Henüz emin değilim</option></select></label>
+      <label>Ürün ve proje hakkında<textarea id="ft" placeholder="Ürününüz, hedef kitleniz, kullanacağınız platformlar"></textarea></label>
+      <div class="row"><a class="btn" id="wa" href="https://wa.me/905306522869">WhatsApp'ta aç</a><button class="btn ghost" type="button" id="cpmsg">Mesajı kopyala</button></div>
+      <span id="fmsg" aria-live="polite"></span>
+    </form>
+  </div></section>
+</div>
+</main>
+
+<section class="band cta" id="cta"><div class="wrap">
+  <div><h2>Bir sonraki kampanyanızı birlikte üretelim</h2><p>Ürününüzün fotoğrafını ve hedefinizi gönderin, size özel bir konsept hazırlayayım.</p></div>
+  <div class="row" style="margin:0"><a class="btn" href="https://wa.me/905306522869">WhatsApp'tan yaz</a><a class="btn ghost" href="#iletisim">Proje talebi</a></div>
+</div></section>
+
+<footer class="dark"><div class="wrap">
+  <div class="cols">
+    <div><h3>Senem Girişen</h3><p>Yapay zeka ile markalar için reklam videoları, ürün ve kampanya görselleri, mimari ilerleme görselleri.</p></div>
+    <div><ul><li><a href="#isler">İşler</a></li><li><a href="#mimari">Mimari</a></li><li><a href="#hizmetler">Hizmetler</a></li><li><a href="#hakkimda">Hakkımda</a></li><li><a href="#iletisim">İletişim</a></li></ul></div>
+    <div><ul><li><a href="https://wa.me/905306522869">WhatsApp</a></li><li>0530 652 28 69</li><li><a href="https://www.instagram.com/birazbizdenanimasyon/">@birazbizdenanimasyon</a></li></ul></div>
+  </div>
+  <p class="small">© 2026 Senem Girişen. Tüm işler yapay zeka ile üretilmiştir. "Konsept" etiketli işler, adı geçen markaların siparişi olmayan kişisel çalışmalardır.</p>
+</div></footer>
+
+<dialog id="dlg"><div class="box"><button class="x" id="close" type="button" aria-label="Kapat">×</button><div class="media" id="dm"></div><div class="cap"><div><strong id="dt"></strong><br><span id="dc"></span></div><div class="nav2" id="nav2" hidden><button type="button" id="pv" aria-label="Önceki">← Önceki</button><button type="button" id="nx" aria-label="Sonraki">Sonraki →</button></div></div></div></dialog>
+
+<script>
+{
+// Yeni iş eklemek için works listesine satır ekleyin: V('dosya') video, I('dosya') görsel (media klasöründe .mp4/.jpg)
+const V=n=>({type:'video',src:`media/${n}.mp4`,poster:`media/${n}.jpg`}),I=n=>({type:'image',src:`media/${n}.jpg`});
+const works=[
+ {k:1,t:'The Purest Solutions peeling',s:'Kozmetik',c:'Reklam videosu',...V('purest-video')},
+ {t:'Gelinlik koleksiyonu',s:'Moda',c:'Reklam videosu',...V('gelinlik-video')},
+ {k:1,t:'İncili sandalet',s:'Moda',c:'Reklam videosu',...V('sandalet-video')},
+ {t:'Lacivert tesettür abiye',s:'Moda',c:'Reklam videosu',...V('abiye-video')},
+ {t:'Etnik desenli koltuk',s:'Ev ve dekor',c:'Reklam videosu',...V('koltuk-video')},
+ {t:'Zümrüt taşlı küpe',s:'Moda',c:'Reklam videosu',...V('kupe-video')},
+ {t:'Nakışlı yastık',s:'Ev ve dekor',c:'Reklam videosu',...V('yastik-video')},
+ {t:'Modüler yeşil kanepe',s:'Ev ve dekor',c:'UGC video',...V('kanepe-video')},
+ {t:'Lotus zemin lambası',s:'Ev ve dekor',c:'Reklam videosu',...V('lamba-video')},
+ {t:'Shearling kaban',s:'Moda',c:'Reklam videosu',...V('kaban-video')},
+ {t:'Yeşil deri çanta',s:'Moda',c:'Reklam videosu',...V('canta-video')},
+ {t:'Deri ceket, sokak stili',s:'Moda',c:'Reklam videosu',...V('dericeket-video')},
+ {t:'Altın ve oniks kolye',s:'Moda',c:'Reklam videosu',...V('kolye-video')},
+ {t:'Deri elbise ve çizme',s:'Moda',c:'Reklam videosu',...V('deribot-video')},
+ {t:'Güneş gözlüğü, erkek',s:'Moda',c:'Reklam videosu',...V('gozluk-video')},
+ {k:1,t:'Micellar temizleme suyu',s:'Kozmetik',c:'Reklam videosu',...V('garnier-video')},
+ {t:'Qremfi çamur maskesi',s:'Kozmetik',c:'Reklam videosu',...V('qremfi-video')},
+ {t:'Organik serum tanıtımı',s:'Kozmetik',c:'UGC video',...V('serum-video')},
+ {t:'Gelinlik koleksiyonu, afiş',s:'Moda',c:'Kampanya görseli',...I('gelinlik-afis')},
+ {t:'Koltuk, havada ürün çekimi',s:'Ev ve dekor',c:'Ürün görseli',...I('koltuk-havada')},
+ {t:'Abiye, arkadan rüzgâr efekti',s:'Moda',c:'Kampanya görseli',...I('abiye-arka')},
+ {k:1,t:'İncili sandalet, model',s:'Moda',c:'Kampanya görseli',...I('sandalet-model')},
+ {t:'Kanepe, havada ürün çekimi',s:'Ev ve dekor',c:'Kampanya görseli',...I('kanepe-havada')},
+ {t:'Zümrüt küpe ve kolye, model',s:'Moda',c:'Kampanya görseli',...I('kupe-model')},
+ {t:'Zümrüt küpe, altın ışık',s:'Moda',c:'Kampanya görseli',...I('kupe-isik')},
+ {t:'Nakışlı yastık, havada',s:'Ev ve dekor',c:'Kampanya görseli',...I('yastik-havada')},
+ {t:'Lotus lamba, su yansıması',s:'Ev ve dekor',c:'Kampanya görseli',...I('lamba-isik')},
+ {t:'Shearling kaban, üstten çekim',s:'Moda',c:'Kampanya görseli',...I('kaban-ust')},
+ {t:'Yeşil çanta, yaşam tarzı',s:'Moda',c:'Kampanya görseli',...I('canta-model')},
+ {t:'Deri ceket, tarihi kapı',s:'Moda',c:'Kampanya görseli',...I('dericeket-3')},
+ {t:'Oniks kolye, gün batımı',s:'Moda',c:'Detay çekimi',...I('kolye-detay')},
+ {k:1,t:'The Purest Solutions, toz dalgası',s:'Kozmetik',c:'Ürün görseli',...I('purest-1')},
+ {t:'Gelinlik, tam boy',s:'Moda',c:'Ürün görseli',...I('gelinlik-1')},
+ {t:'Koltuk, salon dekoru',s:'Ev ve dekor',c:'Ürün görseli',...I('koltuk-salon')},
+ {k:1,t:'Micellar su, su yüzeyi',s:'Kozmetik',c:'Ürün görseli',...I('garnier-1')},
+ {k:1,t:'İncili sandalet, mermer set',s:'Moda',c:'Ürün görseli',...I('sandalet-1')},
+ {t:'Abiye, tam boy',s:'Moda',c:'Ürün görseli',...I('abiye-1')},
+ {t:'Kanepe, gün ışığı',s:'Ev ve dekor',c:'Ürün görseli',...I('kanepe-1')},
+ {t:'Zümrüt küpe, ürün çekimi',s:'Moda',c:'Ürün görseli',...I('kupe-1')},
+ {t:'Nakışlı yastık, dekor',s:'Ev ve dekor',c:'Ürün görseli',...I('yastik-dekor')},
+ {t:'Lotus lamba, ürün çekimi',s:'Ev ve dekor',c:'Ürün görseli',...I('lamba-1')},
+ {t:'Shearling kaban, alt açı',s:'Moda',c:'Kampanya görseli',...I('kaban-1')},
+ {t:'Yeşil çanta, iç detay',s:'Moda',c:'Ürün görseli',...I('canta-ic')},
+ {t:'Deri ceket, yürüyüş',s:'Moda',c:'Kampanya görseli',...I('dericeket-2')},
+ {t:'Koltuk, yaşam tarzı',s:'Ev ve dekor',c:'Kampanya görseli',...I('koltuk-model')},
+ {t:'Qremfi, su sıçraması',s:'Kozmetik',c:'Ürün görseli',...I('qremfi-2')},
+ {t:'Gelinlik, portre',s:'Moda',c:'Kampanya görseli',...I('gelinlik-portre')},
+ {t:'Organik serum, doğal set',s:'Kozmetik',c:'Ürün görseli',...I('serum-2')},
+ {k:1,t:'İncili sandalet, giyim anı',s:'Moda',c:'Detay çekimi',...I('sandalet-ayak')},
+ {t:'Abiye, taşlı çanta',s:'Moda',c:'Detay çekimi',...I('abiye-canta')},
+ {t:'Koltuk, desen detayı',s:'Ev ve dekor',c:'Detay çekimi',...I('koltuk-detay')},
+ {t:'Gelinlik, dantel detayı',s:'Moda',c:'Detay çekimi',...I('gelinlik-dantel')},
+ {k:1,t:'The Purest Solutions, doku',s:'Kozmetik',c:'Ürün görseli',...I('purest-2')},
+ {k:1,t:'İncili sandalet, inci detayı',s:'Moda',c:'Detay çekimi',...I('sandalet-inci')},
+ {t:'Kanepe, nakış ve ahşap ayak',s:'Ev ve dekor',c:'Detay çekimi',...I('kanepe-detay')},
+ {t:'Zümrüt küpe, taş detayı',s:'Moda',c:'Detay çekimi',...I('kupe-detay')},
+ {t:'Nakışlı yastık, işleme detayı',s:'Ev ve dekor',c:'Detay çekimi',...I('yastik-nakis')},
+ {t:'Lotus lamba, detay kolajı',s:'Ev ve dekor',c:'Detay çekimi',...I('lamba-kolaj')},
+ {t:'Shearling kaban, yakın portre',s:'Moda',c:'Kampanya görseli',...I('kaban-yakin')},
+ {t:'Shearling kaban, yaka ve fermuar',s:'Moda',c:'Detay çekimi',...I('kaban-detay')},
+ {t:'Lotus lamba, yaprak dokusu',s:'Ev ve dekor',c:'Detay çekimi',...I('lamba-detay')},
+ {t:'Deri ceket, arkadan poz',s:'Moda',c:'Kampanya görseli',...I('dericeket-1')},
+ {t:'Oniks kolye, üçlü kolaj',s:'Moda',c:'Detay çekimi',...I('kolye-kolaj')},
+ {t:'Koltuk, kumaş dokusu',s:'Ev ve dekor',c:'Detay çekimi',...I('koltuk-kumas')},
+ {k:1,t:'Micellar su, yakın plan',s:'Kozmetik',c:'Ürün görseli',...I('garnier-2')},
+ {t:'Qremfi, krem dokusu',s:'Kozmetik',c:'Ürün görseli',...I('qremfi-1')},
+ {t:'Organik serum, okaliptüs',s:'Kozmetik',c:'Ürün görseli',...I('serum-1')}
+];
+const projs=[
+ {t:'Sahil rezidansı',d:'Okyanus manzaralı beş katlı rezidans, yedi aşamada.',p:'sahil',st:['Hafriyat ve temel','Kaba inşaat','Cephe kaplama','Peyzaj ve havuz','Teslim, gün batımı','Gece görünümü','İç mekân son dokunuşlar']},
+ {t:'Havuzlu villa projesi',d:'Temel betonundan açılış akşamına, sekiz aşama ve tanıtım filmi.',p:'villa',st:['Temel ve donatı','Kolon ve döşeme','Duvar örme','Çatı iskeleti','Çatı ve cam cephe','İç mekân mermer','Havuz ve peyzaj','Açılış akşamı'],v:'villa-video'},
+ {t:'Orman ve göl manzaralı dağ evi',d:'Yamaçta ahşap karkas bir ev, yedi aşamada.',p:'dag',st:['Temel betonu','Ahşap karkas','Makas montajı','Cam çatı','Bakır çatı kaplama','İç mekân tesisat','Peyzaj ve gece görünümü']},
+ {t:'Site içinde müstakil ev',d:'Gerçekçi bir mahalle dokusunda beş aşamalı inşaat.',p:'ev',st:['Temel donatısı','Radye beton','Kolon ve tuğla','Çatı iskeleti','Sıva ve doğrama']}
+];
+const reel={t:'Showreel',c:'Seçilmiş reklam videoları',...V('showreel')};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+const $=id=>document.getElementById(id);
+
+function media(w,mode){
+ if(w.type==='video')return `<video src="${esc(w.src)}" poster="${esc(w.poster)}" ${mode==='bg'?'muted autoplay loop playsinline':mode==='full'?'controls autoplay playsinline':'muted loop playsinline preload="none"'}></video>`;
+ return `<img src="${esc(w.src)}" alt="${esc(w.t)}" loading="lazy">`;
+}
+const card=(w,i)=>`<button class="card" data-i="${i}" type="button"><div class="m">${media(w)}<span class="k">${w.type==='video'?'▶ Video':'Görsel'}</span></div><h3>${esc(w.t)}</h3><p>${esc(w.s)} · ${esc(w.c)}${w.k?' · Konsept':''}</p></button>`;
+// Telefonlar için: videoyu dokunuşla hemen başlat; ses engellenirse sessiz başlat; yüklenemezse dosyayı tamamen indirip öyle oynat
+function fix(v,go){if(!v)return;let tried=false;
+ v.addEventListener('error',()=>{if(tried)return;tried=true;const src=v.getAttribute('src');
+  fetch(src).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{v.src=URL.createObjectURL(b);go&&v.play().catch(()=>{})}).catch(()=>{})});
+ if(go)v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});}
+function hover(root){root.querySelectorAll('video').forEach(v=>{if(v.autoplay)return;const c=v.closest('.card,figure');c.onmouseenter=()=>v.play().catch(()=>{});c.onmouseleave=()=>v.pause()})}
+
+// Lightbox
+const dlg=$('dlg'),dm=$('dm'),nav2=$('nav2');let seq=null,si=0;
+function open(w,list,i){seq=list||null;si=i||0;nav2.hidden=!seq;dlg.classList.toggle('wide',!!w.wide);dm.innerHTML=media(w,'full');fix(dm.querySelector('video'),true);$('dt').textContent=w.t;$('dc').textContent=(w.s?w.s+' · '+w.c:w.c)+(w.k?' · Konsept çalışma':'');if(!dlg.open)dlg.showModal()}
+$('close').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+dlg.onclose=()=>{dm.innerHTML='';seq=null};
+const step=d=>{if(!seq)return;const l=seq,n=(si+d+l.length)%l.length;open(l[n],l,n)};
+$('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+// İşler galerisi
+const cats=['Tümü','Videolar',...new Set(works.map(w=>w.s))];
+let cur='Tümü',shown=24;
+const grid=$('grid'),fl=$('filters'),moreBox=document.querySelector('.more'),moreBtn=$('more');
+function render(){
+ fl.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+ const list=works.map((w,i)=>[w,i]).filter(([w])=>cur==='Tümü'||w.s===cur||(cur==='Videolar'&&w.type==='video'));
+ moreBox.hidden=list.length<=shown;moreBtn.textContent=`Daha fazla göster (${list.length-shown})`;
+ grid.innerHTML=list.slice(0,shown).map(([w,i])=>card(w,i)).join('');hover(grid);
+}
+fl.onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;shown=24;render()}};
+moreBtn.onclick=()=>{shown+=24;render()};
+const pick=e=>{const b=e.target.closest('.card');if(b)open(works[b.dataset.i])};
+grid.onclick=pick;
+
+// Ana sayfa
+const feat=$('feat');
+feat.innerHTML=works.map((w,i)=>[w,i]).filter(([w])=>w.type==='video').slice(0,8).map(([w,i])=>card(w,i)).join('');hover(feat);feat.onclick=pick;
+const r=$('reel');
+r.innerHTML=media(reel,'bg')+'<div class="play"><span>▶</span>Sesli izle</div>';fix(r.querySelector('video'),true);
+r.onclick=()=>open(reel);r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(reel)}};
+const cnt=s=>works.filter(w=>w.s===s).length;
+$('sect').innerHTML=[['Kozmetik','purest-1',cnt('Kozmetik')+' iş'],['Moda','abiye-arka',cnt('Moda')+' iş'],['Ev ve dekor','lamba-isik',cnt('Ev ve dekor')+' iş'],['Mimari','villa-8',projs.length+' proje']].map(([t,img,n])=>`<a href="#${t==='Mimari'?'mimari':'isler'}" data-f="${esc(t)}"><img src="media/${img}.jpg" alt="${esc(t)} işlerinden bir görsel" loading="lazy"><span><b>${esc(t)}</b><small>${esc(n)}</small></span></a>`).join('');
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-f]');if(a&&a.dataset.f!=='Mimari'){cur=a.dataset.f;shown=24;render()}});
+{const v=works.filter(w=>w.type==='video').length+projs.filter(p=>p.v).length,im=works.filter(w=>w.type!=='video').length+projs.reduce((a,p)=>a+p.st.length,0);
+$('stats').innerHTML=[[v,'reklam videosu'],[im,'görsel'],[projs.length,'mimari proje'],[new Set(works.map(w=>w.s)).size+1,'sektör']].map(([n,l])=>`<div><strong>${n}</strong>${l}</div>`).join('')}
+const ba=$('ba'),bar=$('bar');bar.oninput=()=>ba.style.setProperty('--x',bar.value+'%');
+
+// Mimari
+const pj=$('projs');
+pj.innerHTML=projs.map((p,k)=>{
+ p.list=p.st.map((x,i)=>({t:p.t+', '+x,s:'Mimari',c:'Aşama '+(i+1)+' / '+p.st.length,type:'image',src:`media/${p.p}-${i+1}.jpg`,wide:true}));
+ if(p.v)p.list.push({t:p.t+', tanıtım filmi',s:'Mimari',c:'Reklam videosu',...V(p.v)});
+ return `<div class="proj"><div class="ph2"><div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div><div class="arrows"><button type="button" data-k="${k}" data-d="-1" aria-label="Geri">←</button><button type="button" data-k="${k}" data-d="1" aria-label="İleri">→</button></div></div><div class="strip" id="strip${k}">${p.list.map((w,i)=>`<figure class="${w.type==='video'?'v':''}"><button type="button" data-k="${k}" data-i="${i}" aria-label="${esc(w.t)}">${media(w)}</button><figcaption><b>${w.type==='video'?'Film':'Aşama '+(i+1)}</b> · ${esc(w.type==='video'?'Tanıtım filmi':p.st[i])}</figcaption></figure>`).join('')}</div></div>`}).join('');
+pj.onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=projs[b.dataset.k];
+ if(b.dataset.d){const st=$('strip'+b.dataset.k);st.scrollBy({left:+b.dataset.d*st.clientWidth*.8,behavior:'smooth'});return}
+ open(p.list[b.dataset.i],p.list,+b.dataset.i)};
+hover(pj);
+
+// Hizmetler
+const svc=[
+ ['Reklam videosu','purest-video','Ürün tanıtımı ve lansman için kısa, sinematik reklam filmleri.',['Senaryo ve sahne kurgusu','Müzik ve ses','Dikey ve yatay versiyon']],
+ ['UGC tarzı video','serum-video','Bir kullanıcının anlattığı gibi doğal, samimi ürün videoları.',['Konuşan model','Günlük yaşam sahneleri','Reels ve TikTok için']],
+ ['Ürün görseli','qremfi-2','Stüdyo ışığında, havada, su ya da doku içinde ürün çekimleri.',['E-ticaret ve katalog','Detay ve doku çekimleri','Farklı arka planlar']],
+ ['Kampanya serisi','gelinlik-afis','Aynı ışık ve dünyada, bütün bir kampanya boyunca tutarlı görseller.',['Model ve yaşam tarzı','Afiş ve sosyal medya','Mevsim ve sahne çeşitleri']],
+ ['Mimari ilerleme görselleri','villa-8','Bir projenin temelden teslime her aşaması, aynı açıdan.',['Aşama aşama seri','Gece ve gündüz görünümü','Tanıtım filmi']],
+ ['Sosyal medya içerikleri','kanepe-video','Reels, TikTok ve Shorts için akışı durduran kısa içerikler.',['Platforma uygun oran','Kısa ve uzun kesim','Kapak görseli']]
+];
+$('svc2').innerHTML=svc.map(([t,img,d,l])=>`<article><div class="im"><img src="media/${img}.jpg" alt="${esc(t)} örneği" loading="lazy"></div><div class="tx"><h3>${esc(t)}</h3><p>${esc(d)}</p><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('');
+const faq=[
+ ['Ürünümü göndermem gerekiyor mu?','Çoğu iş için ürününüzün net ve iyi ışıkta çekilmiş fotoğrafları yeterli. Sahneyi, modeli ve ışığı yapay zeka ile kuruyorum.'],
+ ['Hangi formatlarda teslim ediyorsunuz?','Reels, TikTok ve Shorts için dikey 9:16; ihtiyaca göre 4:5, kare ve yatay 16:9 versiyonlar hazırlıyorum.'],
+ ['Teslim süresi ne kadar?','Projenin kapsamına, video ve görsel sayısına göre değişir. Brief sonrası size net bir takvim paylaşıyorum.'],
+ ['Üretime başlamadan önce ne görürüm?','Konsept aşamasında moodboard, senaryo ve ilk kareleri onayınıza sunuyorum. Üretime onayınızdan sonra geçiyorum.'],
+ ['Fiyatlandırma nasıl?','Video sayısı, süre ve görsel adedine göre size özel teklif hazırlıyorum. WhatsApp\'tan kısa bir brief göndermeniz yeterli.']
+];
+$('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+
+// İletişim formu
+const msg=()=>{const v=id=>$(id).value.trim();return ['Merhaba Senem Hanım,',v('fn')&&`Ben ${v('fn')}${v('fb')?', '+v('fb')+' markasından':''}.`,`${v('fs')} için sizinle çalışmak istiyorum.`,v('ft')].filter(Boolean).join('\n')};
+const wa=$('wa'),upd=()=>{wa.href='https://wa.me/905306522869?text='+encodeURIComponent(msg())};
+$('form').oninput=upd;$('form').onsubmit=e=>e.preventDefault();upd();
+$('cpmsg').onclick=async()=>{try{await navigator.clipboard.writeText(msg());$('fmsg').textContent='Mesaj kopyalandı. WhatsApp ya da Instagram\'a yapıştırabilirsiniz.'}catch(e){$('fmsg').textContent='Kopyalanamadı; mesajı elle seçip kopyalayın.'}};
+const cp=$('copy');
+cp.onclick=async()=>{try{await navigator.clipboard.writeText('05306522869');cp.textContent='Kopyalandı'}catch(e){cp.textContent='0530 652 28 69'}};
+
+// Sayfa geçişleri (#isler, #mimari, ...)
+const views=[...document.querySelectorAll('[data-v]')],names={'':'Ana sayfa',isler:'İşler',mimari:'Mimari projeler',hizmetler:'Hizmetler',hakkimda:'Hakkımda',iletisim:'İletişim'};
+const nav=$('nav'),burger=$('burger');
+burger.onclick=()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+function route(){
+ let h=location.hash.slice(1);if(!(h in names))h='';
+ views.forEach(v=>v.hidden=v.dataset.v!==h);$('cta').hidden=h==='iletisim';
+ document.querySelectorAll('#menu a').forEach(a=>a.dataset.l===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.title=(h?names[h]+' · ':'')+'Senem Girişen, yapay zeka reklam üretimi';
+ nav.classList.remove('open');burger.setAttribute('aria-expanded','false');
+ const rv=r.querySelector('video');if(rv){h===''?rv.play().catch(()=>{}):rv.pause()}
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+render();route();
+}
+</script>
+</body>
+</html>
