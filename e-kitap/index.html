@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yapay Zeka ile Reklam Üretimi · Senem Girişen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+:root{--blue:#2742ff;--blue2:#1c33e6;--lime:#d7ff3a;--pink:#ff4f9a;--ink:#15131a;--mut:#5d5866;--line:#e4e1ea;--paper:#ffffff;--soft:#f4f3f7}
+*{box-sizing:border-box}
+html{background:#d9d7de}
+body{margin:0;font:400 10.5pt/1.6 Inter,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+img{display:block;max-width:100%}
+h1,h2,h3,h4{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
+p{margin:0 0 3.2mm}
+.page{width:210mm;height:297mm;margin:10mm auto;background:var(--paper);position:relative;overflow:hidden;padding:22mm 20mm 24mm;page-break-after:always;break-after:page;box-shadow:0 6px 30px rgba(0,0,0,.18)}
+@media print{html{background:none}.page{margin:0;box-shadow:none}}
+.page:last-child{page-break-after:auto;break-after:auto}
+.blue{background:var(--blue);color:#fff}
+.dark{background:var(--ink);color:#fff}
+.foot{position:absolute;left:20mm;right:20mm;bottom:11mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--mut);border-top:1px solid var(--line);padding-top:3mm}
+.blue .foot,.dark .foot{color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.25)}
+.kick{display:inline-block;font:700 8pt Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:5mm}
+.blue .kick,.dark .kick{color:var(--lime)}
+.ch-h{display:flex;align-items:baseline;gap:5mm;margin-bottom:8mm}
+.ch-h .n{font:800 46pt/1 Archivo;color:var(--blue)}
+.ch-h h2{font-size:26pt}
+.lead{font-size:12.5pt;line-height:1.55;color:var(--mut);margin-bottom:7mm}
+h3{font-size:14pt;margin:6mm 0 2.5mm}
+.mut{color:var(--mut)}
+ul.tick{list-style:none;padding:0;margin:0 0 4mm}
+ul.tick li{position:relative;padding-left:7mm;margin-bottom:2mm}
+ul.tick li::before{content:"";position:absolute;left:0;top:1.6mm;width:3.2mm;height:3.2mm;border-radius:50%;background:var(--lime);box-shadow:inset 0 0 0 1px rgba(21,19,26,.25)}
+.box{background:var(--soft);border-radius:4mm;padding:6mm 7mm;margin:5mm 0}
+.box.lime{background:var(--lime)}
+.box.bluebox{background:var(--blue);color:#fff}
+.box h4{font-size:12pt;margin-bottom:2.5mm}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.quote{font:800 17pt/1.25 Archivo;border-left:2.2mm solid var(--lime);padding-left:6mm;margin:7mm 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
+.ph{border-radius:3mm;overflow:hidden;background:var(--soft)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.cap{font-size:8pt;color:var(--mut);margin-top:2mm}
+table{width:100%;border-collapse:collapse;font-size:9.5pt;margin:4mm 0}
+th,td{text-align:left;padding:2.6mm 3mm;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 8pt Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+td b{font-weight:600}
+.pill{display:inline-block;background:var(--lime);color:var(--ink);font-weight:700;font-size:8pt;padding:.6mm 2.6mm;border-radius:99px}
+.num{counter-reset:s;list-style:none;padding:0;margin:0}
+.num li{counter-increment:s;position:relative;padding-left:11mm;margin-bottom:4mm}
+.num li::before{content:counter(s);position:absolute;left:0;top:-.4mm;width:7mm;height:7mm;border-radius:50%;background:var(--blue);color:#fff;font:800 9.5pt/7mm Archivo;text-align:center}
+
+/* Cover */
+.cover{padding:0;background:var(--blue);color:#fff}
+.cover .imgs{position:absolute;left:12mm;right:-8mm;top:32mm;display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;transform:rotate(-5deg)}
+.cover .imgs .ph{height:82mm;border-radius:5mm;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.cover .imgs .ph:nth-child(2n){margin-top:14mm}
+.cover .tx{position:absolute;left:20mm;bottom:30mm;right:20mm}
+.cover h1{font-size:50pt;line-height:.98;margin:6mm 0 7mm;max-width:150mm}
+.cover h1 em{font-style:normal;color:var(--lime)}
+.cover .sub{font-size:13pt;max-width:120mm;color:#dbe0ff;line-height:1.5}
+.cover .by{margin-top:12mm;display:flex;align-items:center;gap:4mm;font:600 11pt Inter}
+.logo{width:11mm;height:11mm;border-radius:3mm;background:var(--lime);color:var(--ink);display:grid;place-items:center;font:800 11pt Archivo}
+.cover .top{position:absolute;left:20mm;top:18mm;font:700 8pt Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+
+/* TOC */
+.toc{list-style:none;padding:0;margin:10mm 0 0}
+.toc li{display:flex;align-items:baseline;gap:5mm;padding:4.2mm 0;border-bottom:1px solid var(--line)}
+.toc .n{font:800 14pt Archivo;color:var(--blue);width:12mm}
+.toc .t{flex:1}
+.toc .t b{display:block;font:800 13pt Archivo}
+.toc .t span{font-size:9pt;color:var(--mut)}
+.toc .p{font:600 10pt Inter;color:var(--mut)}
+
+/* Chapter opener */
+.opener{padding:0}
+.opener .bg{position:absolute;inset:0}
+.opener .bg img{width:100%;height:100%;object-fit:cover}
+.opener .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,19,26,.05) 30%,rgba(21,19,26,.92) 78%)}
+.opener .tx{position:absolute;left:20mm;right:20mm;bottom:26mm;color:#fff}
+.opener .n{font:800 90pt/1 Archivo;color:var(--lime)}
+.opener h2{font-size:36pt;margin:3mm 0 4mm}
+.opener p{font-size:12.5pt;max-width:135mm;color:#e9e7ee}
+
+/* formats */
+.fmt{display:flex;align-items:flex-end;gap:7mm;margin:6mm 0 4mm}
+.fmt div{text-align:center;font-size:8.5pt;color:var(--mut);flex:1}
+.fmt i{display:block;margin:0 auto 3mm;background:var(--blue);border-radius:2mm;position:relative}
+.fmt i::after{content:"";position:absolute;inset:2mm;border:1px dashed rgba(255,255,255,.55);border-radius:1mm}
+.fmt b{display:block;color:var(--ink);font:800 15pt Archivo}
+
+/* script */
+.script{border:1px solid var(--line);border-radius:4mm;overflow:hidden;margin:4mm 0}
+.script .r{display:grid;grid-template-columns:24mm 30mm 1fr;border-bottom:1px solid var(--line)}
+.script .r:last-child{border-bottom:0}
+.script .r>div{padding:3mm 4mm}
+.script .r>div:first-child{background:var(--soft);font:800 10pt Archivo}
+.script .r>div:nth-child(2){font-weight:600;font-size:9pt;color:var(--blue)}
+
+/* checklist */
+.check{list-style:none;padding:0;margin:0}
+.check li{display:flex;gap:4mm;padding:2.6mm 0;border-bottom:1px dashed var(--line);font-size:10pt}
+.check li::before{content:"";flex:none;width:4.5mm;height:4.5mm;border:1.5px solid var(--ink);border-radius:1mm;margin-top:.5mm}
+.check-h{font:800 11pt Archivo;margin:5mm 0 1mm;color:var(--blue)}
+
+/* before/after */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:4mm 0}
+.ba .ph{height:52mm;position:relative}
+.ba em{position:absolute;top:3mm;left:3mm;font:700 8pt Inter;font-style:normal;background:var(--lime);color:var(--ink);padding:.6mm 3mm;border-radius:99px}
+
+.back .tx{position:absolute;left:20mm;right:20mm;top:50%;transform:translateY(-50%)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:10mm}
+.contact div{border:1px solid rgba(255,255,255,.3);border-radius:4mm;padding:5mm 6mm}
+.contact small{display:block;font-size:8pt;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);font-weight:700;margin-bottom:1.5mm}
+.contact b{font:800 14pt Archivo}
+</style>
+</head>
+<body>
+
+<!-- 1. KAPAK -->
+<section class="page cover">
+  <div class="top">Markalar için pratik rehber · 2026</div>
+  <div class="imgs">
+    <div class="ph"><img src="../media/serum-1.jpg" alt=""></div>
+    <div class="ph"><img src="../media/kupe-model.jpg" alt=""></div>
+    <div class="ph"><img src="../media/koltuk-salon.jpg" alt=""></div>
+    <div class="ph"><img src="../media/lamba-isik.jpg" alt=""></div>
+  </div>
+  <div class="tx">
+    <span class="pill">E-KİTAP</span>
+    <h1>Yapay zeka ile <em>reklam üretimi</em></h1>
+    <p class="sub">Çekim ekibi ve stüdyo olmadan; brief'ten teslime kadar markanız için etkili reklam videoları ve kampanya görselleri hazırlamanın adım adım yolu.</p>
+    <div class="by"><span class="logo">SG</span> Senem Girişen</div>
+  </div>
+</section>
+
+<!-- 2. İÇİNDEKİLER -->
+<section class="page">
+  <span class="kick">İçindekiler</span>
+  <h2 style="font-size:30pt">Bu rehberde neler var</h2>
+  <ol class="toc">
+    <li><span class="n">00</span><span class="t"><b>Giriş</b><span>Bu rehber kimin için, nasıl kullanılır</span></span><span class="p">3</span></li>
+    <li><span class="n">01</span><span class="t"><b>Yapay zeka reklamcılığı neyi değiştiriyor?</b><span>Hız, esneklik, tutarlılık ve gerçekçi beklentiler</span></span><span class="p">4</span></li>
+    <li><span class="n">02</span><span class="t"><b>Her şey brief ile başlar</b><span>İyi bir brief'in altı parçası ve hazır şablon</span></span><span class="p">6</span></li>
+    <li><span class="n">03</span><span class="t"><b>Konsept ve moodboard</b><span>Markanın görsel dünyasını kurmak</span></span><span class="p">7</span></li>
+    <li><span class="n">04</span><span class="t"><b>Sektörlere göre yaklaşım</b><span>Kozmetik, moda, takı, ev dekoru ve mimari</span></span><span class="p">8</span></li>
+    <li><span class="n">05</span><span class="t"><b>Platform ve format</b><span>9:16, 4:5, 1:1 ve 16:9 için doğru kurgu</span></span><span class="p">11</span></li>
+    <li><span class="n">06</span><span class="t"><b>İlk üç saniye: kısa video senaryosu</b><span>Kanca, ürün, fayda, çağrı yapısı ve örnek senaryo</span></span><span class="p">12</span></li>
+    <li><span class="n">07</span><span class="t"><b>Kalite kontrol ve etik</b><span>Yayından önce bakılacak her şey</span></span><span class="p">13</span></li>
+    <li><span class="n">08</span><span class="t"><b>Kampanya kontrol listesi</b><span>Yazdırıp kullanabileceğiniz tek sayfa</span></span><span class="p">14</span></li>
+  </ol>
+  <div class="foot"><span>Yapay zeka ile reklam üretimi</span><span>2</span></div>
+</section>
+
+<!-- 3. GİRİŞ -->
+<section class="page">
+  <span class="kick">Giriş</span>
+  <h2 style="font-size:28pt;margin-bottom:7mm">Bir ürün fotoğrafından kampanyaya</h2>
+  <p class="lead">Birkaç yıl önce bir ürün için reklam filmi çekmek; stüdyo, ekip, model, mekân ve haftalarca planlama demekti. Bugün aynı ürünü istediğiniz sahnede, istediğiniz ışıkta ve modelle, çok daha kısa sürede gösterebiliyoruz.</p>
+  <p>Bu rehberi; kozmetik, moda, takı, ev dekoru ve gayrimenkul alanlarında çalışan markalar için yazdım. Amacım yapay zekayı sihirli bir düğme gibi göstermek değil. Tam tersine: iyi bir reklamın hâlâ net bir mesaj, doğru hedef kitle ve dikkatli bir zanaat gerektirdiğini, yapay zekanın ise bu zanaatin önündeki maliyet ve zaman engellerini kaldırdığını göstermek istiyorum.</p>
+  <p>Kitaptaki her adım, gerçek projelerde kullandığım çalışma düzeninden geliyor: <b>Brief → Konsept → Üretim → Kurgu ve teslim.</b></p>
+
+  <div class="g2" style="margin-top:8mm">
+    <div class="box">
+      <h4>Bu rehber kimin için?</h4>
+      <ul class="tick">
+        <li>Sosyal medyada düzenli içerik üretmesi gereken marka sahipleri</li>
+        <li>E-ticaret için ürün görseli ihtiyacı olan işletmeler</li>
+        <li>Lansman öncesi tanıtım hazırlayan gayrimenkul firmaları</li>
+        <li>Ajans ve pazarlama ekipleri</li>
+      </ul>
+    </div>
+    <div class="box lime">
+      <h4>Nasıl kullanılır?</h4>
+      <p>Bölümleri sırayla okuyabilir ya da doğrudan ihtiyacınız olan yere geçebilirsiniz. Son bölümdeki kontrol listesini yazdırın ve her kampanyada yanınızda tutun.</p>
+      <p>Kutulardaki ipuçları, hemen uygulayabileceğiniz küçük adımlardır.</p>
+    </div>
+  </div>
+  <div class="quote">“Yapay zeka çekimi ortadan kaldırmıyor; çekimin sınırlarını kaldırıyor.”</div>
+  <div class="foot"><span>Yapay zeka ile reklam üretimi</span><span>3</span></div>
+</section>
+
+<!-- 4. BÖLÜM 1 AÇILIŞ -->
+<section class="page opener">
+  <div class="bg"><img src="../media/kaban-1.jpg" alt=""></div>
+  <div class="shade"></div>
+  <div class="tx">
+    <div class="n">01</div>
+    <h2>Yapay zeka reklamcılığı neyi değiştiriyor?</h2>
+    <p>Hız, esneklik ve tutarlılık: geleneksel prodüksiyonla karşılaştırıldığında neler kolaylaşıyor, neler hâlâ özen istiyor.</p>
+  </div>
+</section>
+
+<!-- 5. BÖLÜM 1 İÇERİK -->
+<section class="page">
+  <span class="kick">Bölüm 01</span>
+  <h2 style="font-size:24pt;margin-bottom:6mm">Üç temel kazanım</h2>
+  <div class="g3">
+    <div class="box" style="margin:0"><h4>Hızlı</h4><p>Çekim planlaması, mekân kiralama ve ekip takvimi beklemeden üretim. Fikirden ilk karelere günler içinde ulaşılır.</p></div>
+    <div class="box" style="margin:0"><h4>Esnek</h4><p>Aynı ürünü farklı sahne, mevsim ve modelle çoğaltabilirsiniz. Yaz kampanyasını kışın hazırlamak mümkün.</p></div>
+    <div class="box" style="margin:0"><h4>Tutarlı</h4><p>Bir kampanya boyunca aynı ışık, renk ve dünya korunur; seri halinde içerik üretmek kolaylaşır.</p></div>
+  </div>
+
+  <h3>Geleneksel çekim ve yapay zeka üretimi</h3>
+  <table>
+    <tr><th style="width:30%">Konu</th><th>Geleneksel çekim</th><th>Yapay zeka üretimi</th></tr>
+    <tr><td><b>Mekân</b></td><td>Kiralama, izin, ulaşım</td><td>Sahne istenen yerde kurulur: sahil, salon, stüdyo</td></tr>
+    <tr><td><b>Model ve ekip</b></td><td>Ajans, takvim, kıyafet, makyaj</td><td>Markaya uygun karakterler, tutarlı bir yüzle</td></tr>
+    <tr><td><b>Varyasyon</b></td><td>Her yeni sahne yeni bir çekim günü</td><td>Aynı kurgudan farklı mevsim ve ortam türetilir</td></tr>
+    <tr><td><b>Revizyon</b></td><td>Yeniden çekim pahalı ve yavaş</td><td>Kare veya sahne bazında hızlı düzeltme</td></tr>
+    <tr><td><b>Dikkat edilecek</b></td><td>Bütçe ve lojistik</td><td>Ürün doğruluğu, detay kontrolü, şeffaflık</td></tr>
+  </table>
+
+  <div class="g2" style="margin-top:6mm">
+    <div>
+      <h3 style="margin-top:0">Gerçekçi beklentiler</h3>
+      <p>Yapay zeka; ürün etiketindeki küçük yazılar, ellerin doğallığı ya da ürünün birebir ölçüsü gibi detaylarda insan gözüne ihtiyaç duyar. Bu yüzden her üretim mutlaka rötuş ve kalite kontrolden geçmeli.</p>
+      <p>Ürününüzün gerçek fotoğrafları ne kadar iyi olursa sonuç da o kadar doğru olur. Üretim, gerçek ürünü temel alır.</p>
+    </div>
+    <div class="box bluebox" style="margin:0">
+      <h4>İpucu</h4>
+      <p>İlk projede tek bir ürünle başlayın. Bir ana video ve üç-dört destek görseliyle hem süreci tanırsınız hem de hangi içeriğin daha iyi performans gösterdiğini ölçersiniz.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Bölüm 01 · Neyi değiştiriyor?</span><span>5</span></div>
+</section>
+
+<!-- 6. BÖLÜM 2 BRIEF -->
+<section class="page">
+  <div class="ch-h"><span class="n">02</span><h2>Her şey brief ile başlar</h2></div>
+  <p class="lead">Brief, üretimin pusulasıdır. Net bir brief revizyon turlarını azaltır, sonucu da markanıza daha çok benzetir.</p>
+  <h3 style="margin-top:0">İyi bir brief'in altı parçası</h3>
+  <ol class="num">
+    <li><b>Ürün:</b> Ne satıyorsunuz, onu farklı kılan üç özellik ne? Ürünün net, iyi ışıklı fotoğraflarını farklı açılardan ekleyin.</li>
+    <li><b>Hedef kitle:</b> Yaş, yaşam tarzı, beklenti. “Herkes” bir hedef kitle değildir.</li>
+    <li><b>Tek mesaj:</b> İzleyici videodan sonra aklında tek bir şey tutacaksa, bu ne olmalı?</li>
+    <li><b>Platform:</b> Reels, TikTok, e-ticaret sayfası, YouTube ya da sunum. Format kurguyu belirler.</li>
+    <li><b>Marka dili:</b> Renkler, yazı tipi, logo kullanımı, sevdiğiniz ve sevmediğiniz örnekler.</li>
+    <li><b>Takvim ve teslimat:</b> Yayın tarihi, kaç video ve görsel, hangi oranlarda.</li>
+  </ol>
+  <div class="box">
+    <h4>Hazır brief şablonu</h4>
+    <table style="margin:0;font-size:9.5pt">
+      <tr><td style="width:36%"><b>Marka ve ürün</b></td><td class="mut">Örn. el yapımı gümüş küpe koleksiyonu</td></tr>
+      <tr><td><b>Kampanyanın amacı</b></td><td class="mut">Örn. yeni koleksiyonun lansmanı, satış</td></tr>
+      <tr><td><b>Hedef kitle</b></td><td class="mut">Örn. 25–40 yaş, şehirli, zarif ve sade stil</td></tr>
+      <tr><td><b>Tek cümlelik mesaj</b></td><td class="mut">Örn. “Her gün takılacak kadar hafif, her davete yakışacak kadar özel.”</td></tr>
+      <tr><td><b>Platform ve format</b></td><td class="mut">Örn. 2 Reels (9:16), 4 gönderi (4:5), 6 ürün görseli (1:1)</td></tr>
+      <tr><td><b>Ton ve atmosfer</b></td><td class="mut">Örn. sıcak gün batımı ışığı, krem ve altın tonları</td></tr>
+      <tr><td><b>Kaçınılacaklar</b></td><td class="mut">Örn. kalabalık sahneler, neon renkler</td></tr>
+      <tr><td><b>Yayın tarihi</b></td><td class="mut">Örn. 1 Mart</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Bölüm 02 · Brief</span><span>6</span></div>
+</section>
+
+<!-- 7. BÖLÜM 3 KONSEPT -->
+<section class="page">
+  <div class="ch-h"><span class="n">03</span><h2>Konsept ve moodboard</h2></div>
+  <p class="lead">Konsept, ürünün hangi dünyada yaşayacağına karar vermektir. Moodboard ise bu dünyanın ilk görsel taslağı.</p>
+  <div class="g4" style="margin-bottom:6mm">
+    <div><div class="ph" style="height:62mm"><img src="../media/gelinlik-afis.jpg" alt=""></div><div class="cap">Afiş dili</div></div>
+    <div><div class="ph" style="height:62mm"><img src="../media/gelinlik-portre.jpg" alt=""></div><div class="cap">Portre</div></div>
+    <div><div class="ph" style="height:62mm"><img src="../media/gelinlik-dantel.jpg" alt=""></div><div class="cap">Detay</div></div>
+    <div><div class="ph" style="height:62mm"><img src="../media/gelinlik-1.jpg" alt=""></div><div class="cap">Yaşam tarzı</div></div>
+  </div>
+  <p class="mut" style="font-size:9pt;margin-top:-2mm">Tek bir kampanyada aynı ışık ve renk paleti: afiş, portre, detay ve yaşam tarzı kareleri birbirini tamamlar.</p>
+  <div class="g2">
+    <div>
+      <h3>Moodboard'da olması gerekenler</h3>
+      <ul class="tick">
+        <li><b>Işık:</b> Gün batımı, stüdyo, yumuşak pencere ışığı…</li>
+        <li><b>Renk paleti:</b> Markanın renkleriyle uyumlu üç-dört ton</li>
+        <li><b>Mekân:</b> Ürünün kullanıldığı ya da hayal edildiği yer</li>
+        <li><b>Karakter:</b> Model kullanılacaksa yaş, stil, duruş</li>
+        <li><b>Hareket:</b> Kamera yavaş mı ilerliyor, ürün havada mı süzülüyor?</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Konseptten ilk karelere</h3>
+      <p>Onaylanan moodboard'dan sonra senaryo ve ilk kareler hazırlanır. Videonun tamamı üretilmeden önce ana sahneleri görmek; yanlış bir yöne zaman harcamanızı önler.</p>
+      <div class="box lime" style="margin-top:3mm">
+        <h4>İpucu</h4>
+        <p>Beğenmediğiniz örnekleri de paylaşın. “Bunu istemiyorum” demek, çoğu zaman “bunu istiyorum” demekten daha hızlı yön verir.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Bölüm 03 · Konsept</span><span>7</span></div>
+</section>
+
+<!-- 8. BÖLÜM 4 AÇILIŞ -->
+<section class="page opener">
+  <div class="bg"><img src="../media/koltuk-havada.jpg" alt=""></div>
+  <div class="shade"></div>
+  <div class="tx">
+    <div class="n">04</div>
+    <h2>Sektörlere göre yaklaşım</h2>
+    <p>Her sektörün kendi ışığı, sahnesi ve ritmi var. Kozmetikteki doku vurgusu, takıdaki ışık oyunları, mobilyadaki yaşam hissi ve mimarideki zaman yolculuğu.</p>
+  </div>
+</section>
+
+<!-- 9. BÖLÜM 4 SEKTÖRLER 1 -->
+<section class="page">
+  <span class="kick">Bölüm 04</span>
+  <h2 style="font-size:24pt;margin-bottom:6mm">Kozmetik, moda ve takı</h2>
+
+  <div style="display:grid;grid-template-columns:42mm 1fr;gap:7mm;margin-bottom:6mm">
+    <div class="ph" style="height:62mm"><img src="../media/serum-2.jpg" alt=""></div>
+    <div>
+      <h3 style="margin-top:0">Kozmetik ve cilt bakımı</h3>
+      <p>Bu kategoride izleyici <b>doku ve tazelik</b> görmek ister. Krem kıvamı, damlayan serum, su damlaları ve doğal bitkiler ürünün vaadini görünür kılar.</p>
+      <ul class="tick"><li>Ambalajdaki yazıların okunaklı ve doğru olduğundan emin olun</li><li>Yakın plan doku çekimleriyle videoyu açın</li><li>Pastel ve doğal tonlar güven duygusu verir</li></ul>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:42mm 1fr;gap:7mm;margin-bottom:6mm">
+    <div class="ph" style="height:62mm"><img src="../media/sandalet-model.jpg" alt=""></div>
+    <div>
+      <h3 style="margin-top:0">Moda ve ayakkabı</h3>
+      <p>Moda reklamında ürün bir <b>yaşam tarzının</b> parçasıdır. Aynı parçayı şehirde, sahilde ve bir davette göstermek koleksiyonun çok yönlülüğünü anlatır.</p>
+      <ul class="tick"><li>Kumaş dokusunu ve dikiş detaylarını yakın planda gösterin</li><li>Bütün bir görünüm ile detay karesini birlikte kullanın</li><li>Model tutarlılığını kampanya boyunca koruyun</li></ul>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:42mm 1fr;gap:7mm">
+    <div class="ph" style="height:62mm"><img src="../media/kolye-kolaj.jpg" alt=""></div>
+    <div>
+      <h3 style="margin-top:0">Takı ve aksesuar</h3>
+      <p>Takıda kahraman <b>ışıktır</b>. Taşın parıltısı, metalin sıcaklığı ve takının ten üzerindeki duruşu satın alma kararını belirler.</p>
+      <ul class="tick"><li>Gün batımı ve sıcak ışık altın tonlarını öne çıkarır</li><li>Ölçeği göstermek için mutlaka model üzerinde bir kare kullanın</li><li>Kolaj formatı tek karede birden fazla açı sunar</li></ul>
+    </div>
+  </div>
+  <div class="foot"><span>Bölüm 04 · Sektörler</span><span>9</span></div>
+</section>
+
+<!-- 10. BÖLÜM 4 SEKTÖRLER 2 -->
+<section class="page">
+  <span class="kick">Bölüm 04</span>
+  <h2 style="font-size:24pt;margin-bottom:6mm">Ev dekoru ve mimari</h2>
+  <div class="g3" style="margin-bottom:5mm">
+    <div class="ph" style="height:68mm"><img src="../media/yastik-havada.jpg" alt=""></div>
+    <div class="ph" style="height:68mm"><img src="../media/lamba-kolaj.jpg" alt=""></div>
+    <div class="ph" style="height:68mm"><img src="../media/kanepe-1.jpg" alt=""></div>
+  </div>
+  <h3 style="margin-top:0">Ev dekoru ve mobilya</h3>
+  <p>Mobilya ve dekor ürünlerinde müşteri kendini o odada hayal etmek ister. Ürünü dekore edilmiş bir salonda, sabah ışığında ya da havada süzülürken göstermek hem dikkat çeker hem de ürünü her açıdan sunar. Kumaş, nakış ve malzeme detayları için ayrı yakın plan kareler ekleyin.</p>
+
+  <h3>Mimari ilerleme görselleri</h3>
+  <p>Gayrimenkul projelerinde en güçlü hikâye <b>dönüşümdür</b>. Bir binanın hafriyattan açılış gecesine kadar her aşamasını aynı açıdan, tutarlı bir dünyada üretmek; lansman ve satış sürecinde yatırımcıya projenin geleceğini somut olarak gösterir.</p>
+  <div class="ba">
+    <div class="ph"><img src="../media/villa-1.jpg" alt=""><em>Temel</em></div>
+    <div class="ph"><img src="../media/villa-8.jpg" alt=""><em>Teslim</em></div>
+  </div>
+  <div class="box" style="margin-top:3mm">
+    <p><b>Sık kullanılan aşamalar:</b> hafriyat → temel ve beton → kaba inşaat → cephe → peyzaj → açılış. Her aşama aynı kamera açısıyla üretildiğinde, kareler tek bir zaman atlamalı filme dönüşebilir.</p>
+  </div>
+  <div class="foot"><span>Bölüm 04 · Sektörler</span><span>10</span></div>
+</section>
+
+<!-- 11. BÖLÜM 5 FORMAT -->
+<section class="page">
+  <div class="ch-h"><span class="n">05</span><h2>Platform ve format</h2></div>
+  <p class="lead">Aynı iş, kullanılacağı her mecraya uygun oranda hazırlanmalı. Yanlış oranda yayınlanan bir video, en iyi fikri bile kırpılmış ve özensiz gösterir.</p>
+  <div class="fmt">
+    <div><i style="width:22mm;height:39mm"></i><b>9:16</b>Reels, TikTok,<br>Shorts, hikâye</div>
+    <div><i style="width:28mm;height:35mm"></i><b>4:5</b>Instagram<br>gönderisi</div>
+    <div><i style="width:32mm;height:32mm"></i><b>1:1</b>E-ticaret<br>ve katalog</div>
+    <div><i style="width:42mm;height:23.6mm"></i><b>16:9</b>YouTube, web,<br>sunum</div>
+  </div>
+  <h3>Formata göre kurgu</h3>
+  <table>
+    <tr><th style="width:18%">Format</th><th style="width:22%">İdeal süre</th><th>Kurgu ipucu</th></tr>
+    <tr><td><b>9:16</b></td><td>8–20 saniye</td><td>Ürünü ekranın ortasında tutun; üst ve alt kenarlar arayüz öğeleriyle kapanır. Metinleri güvenli alanda bırakın.</td></tr>
+    <tr><td><b>4:5</b></td><td>Görsel ya da 15 saniyeye kadar video</td><td>Akışta en çok alan kaplayan oran. Tek ve net bir kare seçin.</td></tr>
+    <tr><td><b>1:1</b></td><td>Görsel</td><td>Sade arka plan, ürün merkezde. Tüm ürün görsellerinde aynı ışık ve boşluk oranı.</td></tr>
+    <tr><td><b>16:9</b></td><td>20–60 saniye</td><td>Daha sinematik anlatım; mekân ve atmosferi göstermek için uygundur.</td></tr>
+  </table>
+  <div class="g2" style="margin-top:4mm">
+    <div class="box lime" style="margin:0"><h4>Sessiz izlemeyi unutmayın</h4><p>Sosyal medyada videoların büyük kısmı sesi kapalı izlenir. Ana mesajı ekrandaki metinle de verin.</p></div>
+    <div class="box" style="margin:0"><h4>Tek üretim, çok format</h4><p>Sahneleri baştan geniş planlayın; böylece aynı üretimden dikey, kare ve yatay versiyonlar kayıpsız çıkar.</p></div>
+  </div>
+  <div class="foot"><span>Bölüm 05 · Format</span><span>11</span></div>
+</section>
+
+<!-- 12. BÖLÜM 6 SENARYO -->
+<section class="page">
+  <div class="ch-h"><span class="n">06</span><h2>İlk üç saniye</h2></div>
+  <p class="lead">Kısa videoda izleyici kaydırmaya karar vermeden önce sizin için yalnızca birkaç saniye ayırır. Bu yüzden en güçlü görüntü en başta olmalı.</p>
+  <h3 style="margin-top:0">Dört adımlı yapı</h3>
+  <div class="g4" style="margin-bottom:5mm">
+    <div class="box" style="margin:0;padding:5mm"><span class="pill">0–3 sn</span><h4 style="margin-top:2.5mm">Kanca</h4><p style="font-size:9pt">Şaşırtan bir görüntü, hareket ya da soru.</p></div>
+    <div class="box" style="margin:0;padding:5mm"><span class="pill">3–7 sn</span><h4 style="margin-top:2.5mm">Ürün</h4><p style="font-size:9pt">Ürünü net ve en güzel açısıyla gösterin.</p></div>
+    <div class="box" style="margin:0;padding:5mm"><span class="pill">7–12 sn</span><h4 style="margin-top:2.5mm">Fayda</h4><p style="font-size:9pt">Hayatı nasıl iyileştiriyor? Kullanım anı.</p></div>
+    <div class="box" style="margin:0;padding:5mm"><span class="pill">12–15 sn</span><h4 style="margin-top:2.5mm">Çağrı</h4><p style="font-size:9pt">Ne yapmalı? Logo ve net bir eylem.</p></div>
+  </div>
+  <h3>Örnek senaryo: lamba reklamı (15 sn, 9:16)</h3>
+  <div class="script">
+    <div class="r"><div>Kanca</div><div>0–3 sn</div><div>Karanlık bir odada lambanın taç yaprakları ışıkla açılıyor, altın renkli parçacıklar havaya yükseliyor.</div></div>
+    <div class="r"><div>Ürün</div><div>3–7 sn</div><div>Kamera lambanın etrafında yavaşça dönüyor; cam ve metal detayları yakın planda.</div></div>
+    <div class="r"><div>Fayda</div><div>7–12 sn</div><div>Sıcak ışık bir okuma köşesini dolduruyor; ekranda metin: “Her akşamı biraz daha özel kılın.”</div></div>
+    <div class="r"><div>Çağrı</div><div>12–15 sn</div><div>Lamba ortada, logo ve “Koleksiyonu keşfedin” yazısı. Yumuşak bir müzik geçişiyle kapanış.</div></div>
+  </div>
+  <div class="g2" style="margin-top:5mm;grid-template-columns:1fr 46mm">
+    <div>
+      <h3 style="margin-top:0">Müzik, ses ve metin</h3>
+      <ul class="tick">
+        <li>Müziğin ritmini sahne geçişleriyle eşleştirin</li>
+        <li>Ekrandaki metni kısa tutun: en fazla 6–7 kelime</li>
+        <li>Seslendirme kullanacaksanız markanın tonuna uygun seçin</li>
+        <li>Son karede logo en az 1,5 saniye kalsın</li>
+      </ul>
+    </div>
+    <div class="ph" style="height:64mm"><img src="../media/lamba-1.jpg" alt=""></div>
+  </div>
+  <div class="foot"><span>Bölüm 06 · Senaryo</span><span>12</span></div>
+</section>
+
+<!-- 13. BÖLÜM 7 KALİTE VE ETİK -->
+<section class="page">
+  <div class="ch-h"><span class="n">07</span><h2>Kalite kontrol ve etik</h2></div>
+  <p class="lead">Yapay zeka ile üretilen bir işin profesyonel görünmesini sağlayan şey, yayından önceki son bakıştır.</p>
+  <div class="g2">
+    <div>
+      <h3 style="margin-top:0">Yayından önce bakın</h3>
+      <ul class="tick">
+        <li><b>Ürün doğruluğu:</b> Renk, şekil, ölçü ve ambalaj gerçek ürünle aynı mı?</li>
+        <li><b>Yazılar:</b> Etiket, logo ve ekrandaki metinlerde bozulma var mı?</li>
+        <li><b>Eller ve yüzler:</b> Parmak sayısı, duruş ve ifade doğal mı?</li>
+        <li><b>Fizik:</b> Gölgeler, yansımalar ve su gibi detaylar tutarlı mı?</li>
+        <li><b>Süreklilik:</b> Model, kıyafet ve ışık sahneden sahneye aynı mı?</li>
+        <li><b>Teknik:</b> Çözünürlük, oran ve dosya formatı platforma uygun mu?</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Şeffaflık ve sorumluluk</h3>
+      <ul class="tick">
+        <li><b>Ürünü abartmayın:</b> Görsel, ürünün gerçekte sunmadığı bir sonucu vaat etmemeli. Özellikle kozmetikte “önce / sonra” etkileri gerçeği yansıtmalı.</li>
+        <li><b>Etiketleme:</b> Platformların yapay zeka içerik etiketleme kurallarını takip edin.</li>
+        <li><b>Marka ve kişi hakları:</b> Başka markaların logolarını veya tanınmış kişilerin görünümünü izinsiz kullanmayın.</li>
+        <li><b>Konsept çalışmalar:</b> Bir markanın siparişi olmayan işleri portfolyoda “konsept” olarak belirtin.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box bluebox">
+    <h4>Revizyon turlarını verimli kullanın</h4>
+    <p>Geri bildirimleri tek listede, kare ve saniye belirterek verin: “4. saniyedeki ışık daha sıcak olsun” gibi. Dağınık yorumlar yerine tek ve net bir liste, revizyonu hem hızlandırır hem de sonucun tutarlılığını korur.</p>
+  </div>
+  <div class="g3" style="margin-top:4mm">
+    <div class="ph" style="height:46mm"><img src="../media/kupe-detay.jpg" alt=""></div>
+    <div class="ph" style="height:46mm"><img src="../media/kaban-detay.jpg" alt=""></div>
+    <div class="ph" style="height:46mm"><img src="../media/yastik-nakis.jpg" alt=""></div>
+  </div>
+  <p class="cap">Detay kareleri kalite kontrolün en önemli kısmıdır: taş, dikiş ve nakış gerçek ürünle karşılaştırılarak onaylanır.</p>
+  <div class="foot"><span>Bölüm 07 · Kalite ve etik</span><span>13</span></div>
+</section>
+
+<!-- 14. BÖLÜM 8 KONTROL LİSTESİ -->
+<section class="page">
+  <div class="ch-h"><span class="n">08</span><h2>Kampanya kontrol listesi</h2></div>
+  <p class="mut" style="margin-top:-4mm">Bu sayfayı yazdırın ve her yeni kampanyada adım adım işaretleyin.</p>
+  <div class="g2" style="gap:10mm">
+    <div>
+      <div class="check-h">1 · Brief</div>
+      <ul class="check">
+        <li>Ürünün net fotoğrafları farklı açılardan hazır</li>
+        <li>Hedef kitle tanımlandı</li>
+        <li>Tek cümlelik ana mesaj yazıldı</li>
+        <li>Platformlar ve formatlar belirlendi</li>
+        <li>Yayın tarihi ve teslim listesi netleşti</li>
+      </ul>
+      <div class="check-h">2 · Konsept</div>
+      <ul class="check">
+        <li>Moodboard onaylandı (ışık, renk, mekân)</li>
+        <li>Model ve karakter tercihi belirlendi</li>
+        <li>Senaryo ve sahne sırası onaylandı</li>
+        <li>İlk kareler incelendi</li>
+      </ul>
+    </div>
+    <div>
+      <div class="check-h">3 · Üretim</div>
+      <ul class="check">
+        <li>Ürün detayları gerçek ürünle karşılaştırıldı</li>
+        <li>Logo ve yazılar kontrol edildi</li>
+        <li>Sahneler arası tutarlılık sağlandı</li>
+        <li>Revizyonlar tek listede iletildi</li>
+      </ul>
+      <div class="check-h">4 · Kurgu ve teslim</div>
+      <ul class="check">
+        <li>İlk 3 saniyede güçlü bir kanca var</li>
+        <li>Müzik ve geçişler uyumlu</li>
+        <li>Metinler güvenli alanda ve kısa</li>
+        <li>9:16, 4:5, 1:1, 16:9 versiyonları hazır</li>
+        <li>Platform etiketleme kuralları uygulandı</li>
+        <li>Yayın sonrası ölçüm planı hazır</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box" style="margin-top:9mm">
+    <h4>Notlar</h4>
+    <div style="height:42mm;background:repeating-linear-gradient(transparent 0 9.4mm,#cfcbd8 9.4mm 9.6mm)"></div>
+  </div>
+  <div class="foot"><span>Bölüm 08 · Kontrol listesi</span><span>14</span></div>
+</section>
+
+<!-- 15. HAKKIMDA -->
+<section class="page dark">
+  <div style="display:grid;grid-template-columns:62mm 1fr;gap:10mm;align-items:start">
+    <div class="ph" style="height:110mm"><img src="../media/kupe-isik.jpg" alt=""></div>
+    <div>
+      <span class="kick">Yazar hakkında</span>
+      <h2 style="font-size:28pt;margin-bottom:6mm">Merhaba, ben Senem Girişen</h2>
+      <p style="color:#c9c4d0">Yapay zeka ile markalar için reklam videoları, ürün ve kampanya görselleri üretiyorum. Çekim ekibi, stüdyo ve mekân masrafı olmadan; ürününüzü istediğiniz sahnede, istediğiniz ışıkta ve modelle gösteriyorum.</p>
+      <p style="color:#c9c4d0">Kozmetik, moda, takı, ev dekoru ve mimari projelerde; sosyal medya için dikey formatta, markanızın renk ve diline uygun içerikler hazırlıyorum.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:12mm;color:#fff">Neler yapıyorum</h3>
+  <div class="g3" style="margin-top:3mm">
+    <div style="border-top:2px solid var(--lime);padding-top:4mm"><h4 style="font-size:12pt;margin-bottom:2mm">Reklam videoları</h4><p style="color:#c9c4d0;font-size:9.5pt">Ürün tanıtımları, lansman filmleri, Reels ve TikTok için kısa reklamlar, UGC tarzı içerikler.</p></div>
+    <div style="border-top:2px solid var(--lime);padding-top:4mm"><h4 style="font-size:12pt;margin-bottom:2mm">Ürün ve kampanya görselleri</h4><p style="color:#c9c4d0;font-size:9.5pt">Stüdyo, havada ürün ve yaşam tarzı kareleri; afiş ve e-ticaret görselleri.</p></div>
+    <div style="border-top:2px solid var(--lime);padding-top:4mm"><h4 style="font-size:12pt;margin-bottom:2mm">Mimari ilerleme görselleri</h4><p style="color:#c9c4d0;font-size:9.5pt">Bir projenin her aşaması aynı açıdan; lansman ve satış tanıtımları için.</p></div>
+  </div>
+  <div class="ba" style="margin-top:9mm">
+    <div class="ph" style="height:44mm"><img src="../media/dag-1.jpg" alt=""><em>Temel</em></div>
+    <div class="ph" style="height:44mm"><img src="../media/dag-7.jpg" alt=""><em>Teslim</em></div>
+  </div>
+  <div class="foot"><span>Senem Girişen</span><span>15</span></div>
+</section>
+
+<!-- 16. ARKA KAPAK -->
+<section class="page blue back">
+  <div class="tx">
+    <span class="logo" style="width:16mm;height:16mm;font-size:15pt;border-radius:4mm">SG</span>
+    <h2 style="font-size:38pt;margin:10mm 0 6mm;max-width:150mm">Bir sonraki kampanyanızı birlikte üretelim</h2>
+    <p style="font-size:13pt;color:#dbe0ff;max-width:130mm">Ürününüzün fotoğrafını ve hedefinizi gönderin; size özel bir konsept ve ilk kareleri hazırlayayım.</p>
+    <div class="contact">
+      <div><small>WhatsApp ve telefon</small><b>0530 652 28 69</b></div>
+      <div><small>Instagram</small><b>@birazbizdenanimasyon</b></div>
+    </div>
+  </div>
+  <div class="foot" style="border:0"><span>© 2026 Senem Girişen. Kitaptaki tüm görseller yapay zeka ile üretilmiştir.</span><span></span></div>
+</section>
+
+</body>
+</html>
